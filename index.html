@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeLearn — Free Interactive Coding Education</title>
+  <meta name="description" content="Learn to code for free with interactive, gamified lessons across 18+ programming languages." />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- manifest.json removed — causes CORS errors when opening as file:// -->
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23667eea'/%3E%3Cstop offset='50%25' style='stop-color:%23764ba2'/%3E%3Cstop offset='100%25' style='stop-color:%23f093fb'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%234facfe'/%3E%3Cstop offset='100%25' style='stop-color:%2300f2fe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='45' fill='url(%23g1)'/%3E%3Cpath d='M25 35 L20 50 L25 65' stroke='white' stroke-width='4' fill='none'/%3E%3Cpath d='M75 35 L80 50 L75 65' stroke='white' stroke-width='4' fill='none'/%3E%3Cpath d='M45 30 L40 50 L50 50 L45 70 L60 45 L50 45 Z' fill='url(%23g2)' stroke='white'/%3E%3C/svg%3E" type="image/svg+xml" />
+</head>
+<body>
+  <!-- VFX overlay -->
+  <div id="vfx-layer" aria-hidden="true"></div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- Badge notification -->
+  <div id="badge-notification" class="badge-notification hidden" role="alert" aria-live="assertive"></div>
+
+  <!-- Level-up overlay -->
+  <div id="levelup-overlay" class="levelup-overlay hidden" role="dialog" aria-modal="true" aria-label="Level up!"></div>
+
+  <!-- Nav bar -->
+  <nav id="navbar" class="navbar glass-panel" role="navigation" aria-label="Main navigation">
+    <div class="nav-brand">
+      <a href="#" data-page="home" class="brand-link" aria-label="CodeLearn home">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name">CodeLearn</span>
+      </a>
+    </div>
+    <div class="nav-links" role="list">
+      <a href="#" data-page="courses" class="nav-link" role="listitem">Courses</a>
+      <a href="#" data-page="paths" class="nav-link" role="listitem">Paths</a>
+      <a href="#" data-page="challenges" class="nav-link" role="listitem">Challenges</a>
+      <a href="#" data-page="daily" class="nav-link" role="listitem">Daily</a>
+      <a href="#" data-page="sandbox" class="nav-link" role="listitem">Sandbox</a>
+    </div>
+    <div class="nav-stats" aria-label="Your stats">
+      <div class="stat-hearts" id="nav-hearts" aria-label="Hearts remaining">
+        <span class="hearts-display" id="hearts-display">❤️❤️❤️❤️❤️</span>
+      </div>
+      <div class="stat-streak" id="nav-streak" aria-label="Current streak">
+        <span id="streak-flame" class="streak-flame">🔥</span>
+        <span id="streak-count">0</span>
+      </div>
+      <div class="stat-xp" id="nav-xp" aria-label="Total XP">
+        <span class="xp-icon">⭐</span>
+        <span id="xp-count">0</span>
+      </div>
+      <div class="stat-level" id="nav-level" aria-label="Current level">
+        <span id="level-badge" class="level-badge">Lv.1</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="#" data-page="shop" class="nav-icon-btn" aria-label="Shop" title="Shop">🛒</a>
+      <a href="#" data-page="train" class="nav-icon-btn" aria-label="Train" title="Train">🏋️</a>
+      <a href="#" data-page="changelog" class="nav-icon-btn" aria-label="Changelog" title="What's New">📋</a>
+      <a href="#" data-page="settings" class="nav-icon-btn" aria-label="Settings">⚙️</a>
+      <a href="#" data-page="stats" class="nav-icon-btn" aria-label="Your stats">📊</a>
+      <button id="theme-toggle" class="nav-icon-btn" aria-label="Toggle theme">🌙</button>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="mobile-menu glass-panel hidden" role="dialog" aria-label="Mobile navigation">
+    <a href="#" data-page="courses" class="mobile-nav-link">📚 Courses</a>
+    <a href="#" data-page="paths" class="mobile-nav-link">🗺️ Paths</a>
+    <a href="#" data-page="challenges" class="mobile-nav-link">🏆 Challenges</a>
+    <a href="#" data-page="daily" class="mobile-nav-link">📅 Daily</a>
+    <a href="#" data-page="sandbox" class="mobile-nav-link">🧪 Sandbox</a>
+    <a href="#" data-page="train" class="mobile-nav-link">🏋️ Train</a>
+    <a href="#" data-page="shop" class="mobile-nav-link">🛒 Shop</a>
+    <a href="#" data-page="settings" class="mobile-nav-link">⚙️ Settings</a>
+    <a href="#" data-page="stats" class="mobile-nav-link">📊 Stats</a>
+  </div>
+
+  <!-- Main content area -->
+  <main id="main-content" role="main">
+    <!-- Pages are rendered here by JS -->
+    <div class="glass-panel" style="padding: 2rem; text-align: center; margin: 2rem;">
+      <h2>Loading CodeLearn...</h2>
+      <p>If this message persists, there may be a JavaScript error. Check the browser console for details.</p>
+      <div id="loading-debug" style="margin: 1rem 0; padding: 1rem; background: var(--bg-secondary); border-radius: 0.5rem; font-family: monospace; font-size: 0.875rem; text-align: left;">
+        <div>Checking dependencies...</div>
+      </div>
+      <p style="margin-top: 1rem;">
+        <a href="debug.html" class="btn btn-secondary">Open Debug Mode</a>
+        <a href="test-simple.html" class="btn btn-secondary">Simple Test</a>
+        <button class="btn btn-primary" onclick="localStorage.setItem('codelearn_settings', JSON.stringify({setupCompleted: true})); localStorage.setItem('skip_setup', 'true'); location.reload();">
+          Skip Setup & Reload
+        </button>
+        <button class="btn btn-secondary" onclick="localStorage.clear(); location.reload();">
+          Clear All Data
+        </button>
+      </p>
+    </div>
+  </main>
+
+  <!-- Shortcut reference overlay -->
+  <div id="shortcut-overlay" class="shortcut-overlay glass-panel hidden" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2>Keyboard Shortcuts</h2>
+    <ul>
+      <li><kbd>?</kbd> — Show/hide this overlay</li>
+      <li><kbd>Ctrl+Enter</kbd> / <kbd>Cmd+Enter</kbd> — Run code</li>
+      <li><kbd>H</kbd> — Get hint (during exercise)</li>
+      <li><kbd>→</kbd> — Next exercise (after correct answer)</li>
+      <li><kbd>Esc</kbd> — Close overlay</li>
+    </ul>
+    <button class="btn btn-secondary" id="close-shortcuts">Close</button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/badges.js"></script>
+  <script src="js/vfx.js"></script>
+  <script src="js/runner.js"></script>
+  <script src="js/circuit.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/lesson.js"></script>
+  <!-- Content data files -->
+  <script src="js/content/index.js"></script>
+  <script src="js/content/python.js"></script>
+  <script src="js/content/javascript.js"></script>
+  <script src="js/content/html.js"></script>
+  <script src="js/content/css-course.js"></script>
+  <script src="js/content/lua.js"></script>
+  <script src="js/content/logic-gates.js"></script>
+  <script src="js/content/challenges.js"></script>
+  <script src="js/content/daily.js"></script>
+  <script src="js/content/paths.js"></script>
+  <!-- Pages -->
+  <script src="js/pages/setup.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/courses.js"></script>
+  <script src="js/pages/course-detail.js"></script>
+  <script src="js/pages/lesson-player.js"></script>
+  <script src="js/pages/sandbox.js"></script>
+  <script src="js/pages/challenges.js"></script>
+  <script src="js/pages/daily.js"></script>
+  <script src="js/pages/paths.js"></script>
+  <script src="js/pages/stats.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <script src="js/pages/shop.js"></script>
+  <script src="js/pages/changelog.js"></script>
+  <script src="js/pages/train.js"></script>
+  <script src="js/pages/game-paths.js"></script>
+  <script src="js/pages/game-paths-guides.js"></script>
+  <script src="js/pages/labs.js"></script>
+  <!-- App router (last) -->
+  <script src="js/app.js"></script>
+</body>
+</html>

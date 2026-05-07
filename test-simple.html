@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeLearn — Simple Test</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <!-- Nav bar -->
+  <nav id="navbar" class="navbar glass-panel">
+    <div class="nav-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">CodeLearn</span>
+    </div>
+    <div class="nav-links">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('courses')">Courses</button>
+    </div>
+    <div class="nav-stats">
+      <div class="stat-hearts">❤️❤️❤️❤️❤️</div>
+      <div class="stat-xp">⭐ <span id="xp">0</span></div>
+    </div>
+  </nav>
+
+  <!-- Main content area -->
+  <main id="main-content" style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+    <div class="glass-panel" style="padding: 2rem; text-align: center;">
+      <h1>🚀 CodeLearn Simple Test</h1>
+      <p>Testing if the basic structure works...</p>
+      <div id="status"></div>
+    </div>
+  </main>
+
+  <script>
+    // Simple storage
+    const SimpleStorage = {
+      get(key, def) {
+        try {
+          const item = localStorage.getItem(key);
+          return item ? JSON.parse(item) : def;
+        } catch (e) {
+          return def;
+        }
+      },
+      set(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+    };
+
+    // Test functions
+    function showPage(page) {
+      const content = document.getElementById('main-content');
+      
+      if (page === 'home') {
+        content.innerHTML = `
+          <div class="glass-panel" style="padding: 2rem;">
+            <h1>🏠 Home Page</h1>
+            <p>Welcome to CodeLearn!</p>
+            <div class="grid grid-2" style="margin-top: 2rem;">
+              <div class="card">
+                <h3>🐍 Python Course</h3>
+                <p>Learn Python programming</p>
+                <button class="btn btn-primary" onclick="alert('Python course works!')">Start Learning</button>
+              </div>
+              <div class="card">
+                <h3>⚡ JavaScript Course</h3>
+                <p>Learn JavaScript programming</p>
+                <button class="btn btn-primary" onclick="alert('JavaScript course works!')">Start Learning</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (page === 'courses') {
+        content.innerHTML = `
+          <div class="glass-panel" style="padding: 2rem;">
+            <h1>📚 All Courses</h1>
+            <div class="grid grid-3" style="margin-top: 2rem;">
+              <div class="card">
+                <div style="font-size: 3rem;">🐍</div>
+                <h3>Python</h3>
+                <p>Beginner-friendly programming</p>
+                <button class="btn btn-primary">Start Course</button>
+              </div>
+              <div class="card">
+                <div style="font-size: 3rem;">⚡</div>
+                <h3>JavaScript</h3>
+                <p>Web development</p>
+                <button class="btn btn-primary">Start Course</button>
+              </div>
+              <div class="card">
+                <div style="font-size: 3rem;">🌙</div>
+                <h3>Lua</h3>
+                <p>Lightweight scripting</p>
+                <button class="btn btn-primary">Start Course</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('Simple CodeLearn test loaded');
+      
+      // Test storage
+      SimpleStorage.set('test', 'working');
+      const testResult = SimpleStorage.get('test');
+      
+      // Test XP
+      let xp = SimpleStorage.get('xp', 0);
+      document.getElementById('xp').textContent = xp;
+      
+      document.getElementById('status').innerHTML = `
+        <p style="color: #10b981;">✅ Basic functionality working!</p>
+        <p>Storage test: ${testResult}</p>
+        <p>XP: ${xp}</p>
+        <button class="btn btn-primary" onclick="addXP()">Add 10 XP</button>
+      `;
+      
+      // Show home by default
+      showPage('home');
+    });
+    
+    function addXP() {
+      let xp = SimpleStorage.get('xp', 0);
+      xp += 10;
+      SimpleStorage.set('xp', xp);
+      document.getElementById('xp').textContent = xp;
+      alert('Added 10 XP! Total: ' + xp);
+    }
+  </script>
+</body>
+</html>

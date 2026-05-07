@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeLearn — Minimal Test</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Nav bar -->
+  <nav id="navbar" class="navbar glass-panel">
+    <div class="nav-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">CodeLearn</span>
+    </div>
+    <div class="nav-links">
+      <button onclick="showHome()">Home</button>
+      <button onclick="showCourses()">Courses</button>
+      <button onclick="showSandbox()">Sandbox</button>
+    </div>
+  </nav>
+
+  <!-- Main content area -->
+  <main id="main-content" style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+    <div class="glass-panel" style="padding: 2rem; text-align: center;">
+      <h1>🚀 CodeLearn Minimal Test</h1>
+      <p>Testing basic functionality...</p>
+      <div id="test-results"></div>
+    </div>
+  </main>
+
+  <script>
+    // Minimal storage
+    const Storage = {
+      get(key, defaultValue) {
+        try {
+          const item = localStorage.getItem(key);
+          return item ? JSON.parse(item) : defaultValue;
+        } catch (e) {
+          return defaultValue;
+        }
+      },
+      set(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+    };
+
+    // Test functions
+    function showHome() {
+      document.getElementById('main-content').innerHTML = `
+        <div class="glass-panel" style="padding: 2rem;">
+          <h1>🏠 Home Page</h1>
+          <p>Welcome to CodeLearn!</p>
+          <div class="grid grid-2" style="margin-top: 2rem;">
+            <div class="card">
+              <h3>🐍 Python Course</h3>
+              <p>Learn Python programming</p>
+              <button class="btn btn-primary" onclick="alert('Python course clicked!')">Start Learning</button>
+            </div>
+            <div class="card">
+              <h3>⚡ JavaScript Course</h3>
+              <p>Learn JavaScript programming</p>
+              <button class="btn btn-primary" onclick="alert('JavaScript course clicked!')">Start Learning</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function showCourses() {
+      document.getElementById('main-content').innerHTML = `
+        <div class="glass-panel" style="padding: 2rem;">
+          <h1>📚 All Courses</h1>
+          <div class="grid grid-3" style="margin-top: 2rem;">
+            <div class="card">
+              <div style="font-size: 3rem;">🐍</div>
+              <h3>Python</h3>
+              <p>Beginner-friendly programming</p>
+            </div>
+            <div class="card">
+              <div style="font-size: 3rem;">⚡</div>
+              <h3>JavaScript</h3>
+              <p>Web development</p>
+            </div>
+            <div class="card">
+              <div style="font-size: 3rem;">🌙</div>
+              <h3>Lua</h3>
+              <p>Lightweight scripting</p>
+            </div>
+            <div class="card">
+              <div style="font-size: 3rem;">🌐</div>
+              <h3>HTML</h3>
+              <p>Web structure</p>
+            </div>
+            <div class="card">
+              <div style="font-size: 3rem;">🎨</div>
+              <h3>CSS</h3>
+              <p>Web styling</p>
+            </div>
+            <div class="card">
+              <div style="font-size: 3rem;">🔌</div>
+              <h3>Logic Gates</h3>
+              <p>Digital logic</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function showSandbox() {
+      document.getElementById('main-content').innerHTML = `
+        <div class="glass-panel" style="padding: 2rem;">
+          <h1>🧪 Code Sandbox</h1>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;">
+            <div>
+              <h3>Code Editor</h3>
+              <textarea id="code-editor" style="width: 100%; height: 300px; padding: 1rem; font-family: monospace; background: var(--bg-secondary); color: var(--text-primary); border: 2px solid var(--border-color); border-radius: 0.5rem;">
+// Write your JavaScript code here
+console.log("Hello, CodeLearn!");
+
+let name = "Coder";
+console.log(\`Welcome, \${name}!\`);
+
+function greet(person) {
+  return \`Hello, \${person}!\`;
+}
+
+console.log(greet("World"));
+              </textarea>
+              <button class="btn btn-primary" onclick="runCode()" style="margin-top: 1rem;">▶️ Run Code</button>
+            </div>
+            <div>
+              <h3>Output</h3>
+              <div id="output" style="width: 100%; height: 300px; padding: 1rem; font-family: monospace; background: var(--bg-secondary); color: var(--text-primary); border: 2px solid var(--border-color); border-radius: 0.5rem; overflow-y: auto;">
+                Click "Run Code" to see output...
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function runCode() {
+      const code = document.getElementById('code-editor').value;
+      const output = document.getElementById('output');
+      
+      // Capture console output
+      const logs = [];
+      const originalLog = console.log;
+      console.log = (...args) => {
+        logs.push(args.map(a => String(a)).join(' '));
+        originalLog(...args);
+      };
+      
+      try {
+        eval(code);
+        output.textContent = logs.join('\\n') || '(no output)';
+      } catch (error) {
+        output.innerHTML = \`<span style="color: #ef4444;">Error: \${error.message}</span>\`;
+      } finally {
+        console.log = originalLog;
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('Minimal CodeLearn loaded');
+      showHome();
+      
+      // Test storage
+      Storage.set('test', 'working');
+      const testResult = Storage.get('test');
+      console.log('Storage test:', testResult);
+      
+      document.getElementById('test-results').innerHTML = \`
+        <p style="color: #10b981;">✅ Basic functionality working!</p>
+        <p>Storage test: \${testResult}</p>
+        <p>Click the navigation buttons above to test different pages.</p>
+      \`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeLearn — Debug Mode</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .debug-info {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+      font-family: monospace;
+      font-size: 12px;
+      z-index: 9999;
+      max-width: 300px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Debug info -->
+  <div class="debug-info">
+    <strong>Debug Mode</strong><br>
+    Setup bypassed for testing<br>
+    Check console for logs
+  </div>
+
+  <!-- VFX overlay -->
+  <div id="vfx-layer" aria-hidden="true"></div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- Badge notification -->
+  <div id="badge-notification" class="badge-notification hidden" role="alert" aria-live="assertive"></div>
+
+  <!-- Level-up overlay -->
+  <div id="levelup-overlay" class="levelup-overlay hidden" role="dialog" aria-modal="true" aria-label="Level up!"></div>
+
+  <!-- Nav bar -->
+  <nav id="navbar" class="navbar glass-panel" role="navigation" aria-label="Main navigation">
+    <div class="nav-brand">
+      <a href="#" data-page="home" class="brand-link" aria-label="CodeLearn home">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name">CodeLearn</span>
+      </a>
+    </div>
+    <div class="nav-links" role="list">
+      <a href="#" data-page="courses" class="nav-link" role="listitem">Courses</a>
+      <a href="#" data-page="paths" class="nav-link" role="listitem">Paths</a>
+      <a href="#" data-page="challenges" class="nav-link" role="listitem">Challenges</a>
+      <a href="#" data-page="daily" class="nav-link" role="listitem">Daily</a>
+      <a href="#" data-page="sandbox" class="nav-link" role="listitem">Sandbox</a>
+    </div>
+    <div class="nav-stats" aria-label="Your stats">
+      <div class="stat-hearts" id="nav-hearts" aria-label="Hearts remaining">
+        <span class="hearts-display" id="hearts-display">❤️❤️❤️❤️❤️</span>
+      </div>
+      <div class="stat-streak" id="nav-streak" aria-label="Current streak">
+        <span id="streak-flame" class="streak-flame">🔥</span>
+        <span id="streak-count">0</span>
+      </div>
+      <div class="stat-xp" id="nav-xp" aria-label="Total XP">
+        <span class="xp-icon">⭐</span>
+        <span id="xp-count">0</span>
+      </div>
+      <div class="stat-level" id="nav-level" aria-label="Current level">
+        <span id="level-badge" class="level-badge">Lv.1</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="#" data-page="settings" class="nav-icon-btn" aria-label="Settings">⚙️</a>
+      <a href="#" data-page="stats" class="nav-icon-btn" aria-label="Your stats">📊</a>
+      <button id="theme-toggle" class="nav-icon-btn" aria-label="Toggle theme">🌙</button>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="mobile-menu glass-panel hidden" role="dialog" aria-label="Mobile navigation">
+    <a href="#" data-page="courses" class="mobile-nav-link">📚 Courses</a>
+    <a href="#" data-page="paths" class="mobile-nav-link">🗺️ Paths</a>
+    <a href="#" data-page="challenges" class="mobile-nav-link">🏆 Challenges</a>
+    <a href="#" data-page="daily" class="mobile-nav-link">📅 Daily</a>
+    <a href="#" data-page="sandbox" class="mobile-nav-link">🧪 Sandbox</a>
+    <a href="#" data-page="settings" class="mobile-nav-link">⚙️ Settings</a>
+    <a href="#" data-page="stats" class="mobile-nav-link">📊 Stats</a>
+  </div>
+
+  <!-- Main content area -->
+  <main id="main-content" role="main">
+    <div class="glass-panel" style="padding: 2rem; text-align: center;">
+      <h2>Loading...</h2>
+      <p>If this message persists, check the browser console for errors.</p>
+    </div>
+  </main>
+
+  <!-- Shortcut reference overlay -->
+  <div id="shortcut-overlay" class="shortcut-overlay glass-panel hidden" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <h2>Keyboard Shortcuts</h2>
+    <ul>
+      <li><kbd>?</kbd> — Show/hide this overlay</li>
+      <li><kbd>Ctrl+Enter</kbd> / <kbd>Cmd+Enter</kbd> — Run code</li>
+      <li><kbd>H</kbd> — Get hint (during exercise)</li>
+      <li><kbd>→</kbd> — Next exercise (after correct answer)</li>
+      <li><kbd>Esc</kbd> — Close overlay</li>
+    </ul>
+    <button class="btn btn-secondary" id="close-shortcuts">Close</button>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Force setup completion for debug mode
+    console.log('Debug mode: Bypassing setup');
+    localStorage.setItem('codelearn_settings', JSON.stringify({
+      setupCompleted: true,
+      theme: 'dark',
+      accent: 'indigo',
+      fontSize: 14
+    }));
+  </script>
+  
+  <script src="js/storage.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/badges.js"></script>
+  <script src="js/vfx.js"></script>
+  <script src="js/runner.js"></script>
+  <script src="js/circuit.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/lesson.js"></script>
+  <!-- Content data files -->
+  <script src="js/content/index.js"></script>
+  <script src="js/content/python.js"></script>
+  <script src="js/content/javascript.js"></script>
+  <script src="js/content/html.js"></script>
+  <script src="js/content/css-course.js"></script>
+  <script src="js/content/lua.js"></script>
+  <script src="js/content/logic-gates.js"></script>
+  <script src="js/content/challenges.js"></script>
+  <script src="js/content/daily.js"></script>
+  <script src="js/content/paths.js"></script>
+  <!-- Pages -->
+  <script src="js/pages/setup.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/courses.js"></script>
+  <script src="js/pages/course-detail.js"></script>
+  <script src="js/pages/lesson-player.js"></script>
+  <script src="js/pages/sandbox.js"></script>
+  <script src="js/pages/challenges.js"></script>
+  <script src="js/pages/daily.js"></script>
+  <script src="js/pages/paths.js"></script>
+  <script src="js/pages/stats.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <!-- App router (last) -->
+  <script src="js/app.js"></script>
+</body>
+</html>

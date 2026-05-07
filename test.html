@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeLearn - Test Page</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #0f1419;
+      color: #f7fafc;
+    }
+    h1 { color: #667eea; }
+    .test-section {
+      background: rgba(26, 31, 46, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .success { color: #10b981; }
+    .error { color: #ef4444; }
+    button {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 0.5rem;
+    }
+    button:hover {
+      transform: translateY(-2px);
+    }
+    pre {
+      background: #1a1f2e;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 CodeLearn Test Page</h1>
+  <p>This page tests that all core functionality is working correctly.</p>
+
+  <div class="test-section">
+    <h2>✅ File Structure Test</h2>
+    <p id="file-test">Testing...</p>
+  </div>
+
+  <div class="test-section">
+    <h2>💾 Storage Test</h2>
+    <button onclick="testStorage()">Test Storage</button>
+    <p id="storage-test"></p>
+  </div>
+
+  <div class="test-section">
+    <h2>🎮 Levels Test</h2>
+    <button onclick="testLevels()">Test Levels</button>
+    <p id="levels-test"></p>
+  </div>
+
+  <div class="test-section">
+    <h2>🏆 Badges Test</h2>
+    <button onclick="testBadges()">Test Badges</button>
+    <p id="badges-test"></p>
+  </div>
+
+  <div class="test-section">
+    <h2>📚 Content Test</h2>
+    <button onclick="testContent()">Test Content</button>
+    <p id="content-test"></p>
+  </div>
+
+  <div class="test-section">
+    <h2>🚀 Ready to Launch</h2>
+    <p>If all tests pass, you're ready to go!</p>
+    <a href="index.html" style="display: inline-block; background: linear-gradient(135deg, #667eea, #764ba2); color: white; text-decoration: none; padding: 1rem 2rem; border-radius: 0.5rem; font-weight: 600;">
+      Launch CodeLearn →
+    </a>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/badges.js"></script>
+  <script src="js/content/index.js"></script>
+  <script src="js/content/python.js"></script>
+  <script src="js/content/javascript.js"></script>
+  <script src="js/content/html.js"></script>
+  <script src="js/content/css-course.js"></script>
+  <script src="js/content/lua.js"></script>
+  <script src="js/content/logic-gates.js"></script>
+  <script src="js/content/challenges.js"></script>
+  <script src="js/content/daily.js"></script>
+  <script src="js/content/paths.js"></script>
+  <script src="js/content/lua.js"></script>
+  <script src="js/content/challenges.js"></script>
+  <script src="js/content/daily.js"></script>
+  <script src="js/content/paths.js"></script>
+
+  <script>
+    // File structure test
+    window.addEventListener('DOMContentLoaded', () => {
+      const fileTest = document.getElementById('file-test');
+      const requiredFiles = [
+        'Storage', 'Levels', 'Badges', 'ContentRegistry',
+        'PythonCourse', 'JavaScriptCourse', 'HTMLCourse', 'CSSCourse', 'LuaCourse',
+        'LogicGatesCourse', 'ChallengesList', 'DailyChallengesList', 'LearningPaths'
+      ];
+      
+      const missing = requiredFiles.filter(name => typeof window[name] === 'undefined');
+      
+      if (missing.length === 0) {
+        fileTest.innerHTML = '<span class="success">✅ All core files loaded successfully!</span>';
+      } else {
+        fileTest.innerHTML = '<span class="error">❌ Missing: ' + missing.join(', ') + '</span>';
+      }
+    });
+
+    function testStorage() {
+      const output = document.getElementById('storage-test');
+      try {
+        // Test XP
+        Storage.setXP(100);
+        const xp = Storage.getXP();
+        
+        // Test hearts
+        Storage.setHearts(5);
+        const hearts = Storage.getHearts();
+        
+        // Test streak
+        Storage.updateStreak();
+        const streak = Storage.getStreak();
+        
+        output.innerHTML = `
+          <span class="success">✅ Storage working!</span><br>
+          XP: ${xp}, Hearts: ${hearts}, Streak: ${streak}
+        `;
+      } catch (e) {
+        output.innerHTML = '<span class="error">❌ Error: ' + e.message + '</span>';
+      }
+    }
+
+    function testLevels() {
+      const output = document.getElementById('levels-test');
+      try {
+        const level1 = Levels.computeLevel(0);
+        const level2 = Levels.computeLevel(150);
+        const level7 = Levels.computeLevel(3000);
+        
+        output.innerHTML = `
+          <span class="success">✅ Levels working!</span><br>
+          0 XP → ${level1.name} (Level ${level1.level})<br>
+          150 XP → ${level2.name} (Level ${level2.level})<br>
+          3000 XP → ${level7.name} (Level ${level7.level})
+        `;
+      } catch (e) {
+        output.innerHTML = '<span class="error">❌ Error: ' + e.message + '</span>';
+      }
+    }
+
+    function testBadges() {
+      const output = document.getElementById('badges-test');
+      try {
+        const totalBadges = Badges.CATALOG.length;
+        const earnedBadges = Badges.getEarnedBadges().length;
+        const firstBadge = Badges.CATALOG[0];
+        
+        output.innerHTML = `
+          <span class="success">✅ Badges working!</span><br>
+          Total badges: ${totalBadges}<br>
+          Earned: ${earnedBadges}<br>
+          Example: ${firstBadge.icon} ${firstBadge.name}
+        `;
+      } catch (e) {
+        output.innerHTML = '<span class="error">❌ Error: ' + e.message + '</span>';
+      }
+    }
+
+    function testContent() {
+      const output = document.getElementById('content-test');
+      try {
+        ContentRegistry.init();
+        
+        const courses = ContentRegistry.courses.length;
+        const challenges = ContentRegistry.challenges.length;
+        const dailies = ContentRegistry.dailyChallenges.length;
+        const paths = ContentRegistry.paths.length;
+        
+        const pythonCourse = ContentRegistry.getCourse('python');
+        const pythonLessons = pythonCourse.modules.reduce((sum, m) => sum + m.lessons.length, 0);
+        
+        output.innerHTML = `
+          <span class="success">✅ Content loaded!</span><br>
+          Courses: ${courses}<br>
+          Challenges: ${challenges}<br>
+          Daily Challenges: ${dailies}<br>
+          Learning Paths: ${paths}<br>
+          Python lessons: ${pythonLessons}
+        `;
+      } catch (e) {
+        output.innerHTML = '<span class="error">❌ Error: ' + e.message + '</span>';
+      }
+    }
+  </script>
+</body>
+</html>
